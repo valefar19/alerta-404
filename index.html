@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERROR 404: MENTE NO ENCONTRADA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #f00;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            cursor: none;
+            position: relative;
+            height: 100vh;
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: glitch 2s infinite;
+        }
+
+        /* Título principal */
+        h1 {
+            font-family: 'Nosifer', cursive;
+            font-size: 8vw;
+            text-shadow: 0 0 10px #f00, 0 0 20px #f00, 0 0 30px #f00;
+            animation: flicker 1.5s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        /* Subtítulo */
+        .subtitle {
+            font-family: 'Creepster', cursive;
+            font-size: 3vw;
+            color: #800;
+            animation: shake 0.5s infinite;
+            margin-bottom: 40px;
+        }
+
+        /* Imágenes de "gore" (usando placeholders) */
+        .gore-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+        }
+
+        .gore-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 3px solid #f00;
+            filter: grayscale(100%) contrast(200%) brightness(0.8);
+            animation: pulse 1s infinite alternate;
+        }
+
+        /* Mensajes aleatorios */
+        .random-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2vw;
+            color: #fff;
+            background: rgba(255, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            z-index: 1000;
+            animation: fadeInOut 3s;
+        }
+
+        /* Cursor personalizado */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #f00, #000);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: cursorMove 0.1s infinite alternate;
+        }
+
+        /* Animaciones */
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 2px #f00, -2px -2px #0f0; }
+            25% { text-shadow: -2px 2px #00f, 2px -2px #ff0; }
+            50% { text-shadow: 2px -2px #0ff, -2px 2px #f0f; }
+            75% { text-shadow: -2px -2px #f00, 2px 2px #0f0; }
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes cursorMove {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* Efecto de sangre */
+        .blood {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(139, 0, 0, 0.8), transparent);
+            pointer-events: none;
+            animation: bloodFlow 5s infinite;
+        }
+
+        @keyframes bloodFlow {
+            0% { height: 0; }
+            100% { height: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ALERTA CRÍTICA</h1>
+        <p class="subtitle">Tu sistema está comprometido</p>
+        
+        <div class="gore-images">
+            <img class="gore-image" src="https://picsum.photos/seed/gore1/200/200.jpg" alt="Gore 1">
+            <img class="gore-image" src="https://picsum.photos/seed/gore2/200/200.jpg" alt="Gore 2">
+            <img class="gore-image" src="https://picsum.photos/seed/gore3/200/200.jpg" alt="Gore 3">
+            <img class="gore-image" src="https://picsum.photos/seed/gore4/200/200.jpg" alt="Gore 4">
+            <img class="gore-image" src="https://picsum.photos/seed/gore5/200/200.jpg" alt="Gore 5">
+            <img class="gore-image" src="https://picsum.photos/seed/gore6/200/200.jpg" alt="Gore 6">
+        </div>
+    </div>
+
+    <div class="blood"></div>
+    <div class="custom-cursor"></div>
+    <div class="random-message" id="randomMessage"></div>
+
+    <script>
+        // Cursor personalizado
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.custom-cursor');
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Mensajes aleatorios
+        const messages = [
+            "NO HAY SALIDA",
+            "TE ESTÁN OBSERVANDO",
+            "EL ERROR ES HUMANO",
+            "BORRANDO TU EXISTENCIA...",
+            "01001000 01001111 01001100 01000001",
+            "¿QUÉ HAY DETRÁS DE TI?",
+            "LA OSCURIDAD TE ESPERA",
+            "TU MEMORIA SERÁ BORRADA",
+            "SISTEMA CORRUPTO",
+            "ALGUIEN ESTÁ EN TU RED"
+        ];
+
+        function showRandomMessage() {
+            const messageEl = document.getElementById('randomMessage');
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            messageEl.textContent = randomMsg;
+            messageEl.style.display = 'block';
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 3000);
+        }
+
+        setInterval(showRandomMessage, 5000);
+
+        // Sonido de alerta (simulado con vibración si el dispositivo lo soporta)
+        function vibrateDevice() {
+            if ('vibrate' in navigator) {
+                navigator.vibrate([200, 100, 200]);
+            }
+        }
+
+        setInterval(vibrateDevice, 3000);
+
+        // Efecto de pantalla roja intermitente
+        setInterval(() => {
+            document.body.style.backgroundColor = '#800000';
+            setTimeout(() => {
+                document.body.style.backgroundColor = '#000';
+            }, 100);
+        }, 4000);
+
+        // Intento de fullscreen (puede ser bloqueado por el navegador)
+        document.addEventListener('click', () => {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+        });
+
+        // Console logs engañosos
+        console.log('%c¡CUIDADO! ', 'color: red; font-size: 30px; font-weight: bold;');
+        console.log('%cNo deberías estar aquí. Tu IP ha sido registrada.', 'color: red; font-size: 16px;');
+        console.log('%c01001000 01000101 01001100 01010000', 'color: red; font-size
